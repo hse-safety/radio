@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Meirum World Radio</title>
+  <defs>
+    <mask id="grid"><rect width="128" height="128" fill="white"/><rect x="36" y="44" width="56" height="54" rx="8" fill="black"/></mask>
+  </defs>
+  <g stroke="#9ce8ba" stroke-width="2.5" opacity=".8">
+    <circle cx="64" cy="72" r="37"/>
+    <g >
+      <ellipse cx="64" cy="72" rx="18" ry="37"/>
+      <path d="M27 72h74M32 53c20 10 44 10 64 0M32 91c20-10 44-10 64 0"/>
+    </g>
+  </g>
+  <path d="M14 69V62a50 50 0 0 1 100 0v7" stroke="#e2ffed" stroke-width="7" stroke-linecap="round"/>
+  <rect x="7" y="61" width="15" height="32" rx="7.5" fill="#e2ffed"/>
+  <rect x="106" y="61" width="15" height="32" rx="7.5" fill="#e2ffed"/>
+</svg>

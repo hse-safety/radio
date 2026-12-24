@@ -1,0 +1,1 @@
+{"name":"meirum-world-radio","version":"1.0.0","private":true,"type":"module","scripts":{"check":"node --check account.js && node --check app.js && node --check sw.js"}}

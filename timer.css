@@ -1,0 +1,6 @@
+.sleep-timer-button.timer-active{background:var(--lime)!important;color:var(--black)!important;box-shadow:0 0 0 3px #a4edc11a}
+.sleep-timer-status{margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}
+.sleep-timer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sleep-timer-options button{min-height:54px;border:1px solid #4b7159;border-radius:12px;background:#1a4630;color:var(--text);font-weight:600}
+.sleep-timer-options button:hover{background:#275d3d;border-color:var(--lime)}
+.sleep-timer-stop{margin-top:18px}.sleep-timer-cancel{display:block;width:100%;margin:12px auto 0;text-align:center}
