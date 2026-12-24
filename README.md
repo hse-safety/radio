@@ -2,8 +2,12 @@
 
 Torben Meirums private radioprojekt. Ingen tilknytning til KVI.
 
-Selvstændigt GitHub-repository: `hse-safety/radio` (afventer oprettelse).
-Planlagt adresse: https://hse-safety.github.io/radio/
+Selvstændigt GitHub-repository: https://github.com/hse-safety/radio.
+Kort adresse (25 tegn): https://is.gd/meirumradio
+
+Direkte adresse: https://hse-safety.github.io/radio/
+
+Udgivelse: https://github.com/hse-safety/radio/releases/tag/v1.0
 
 ## Adskillelse
 

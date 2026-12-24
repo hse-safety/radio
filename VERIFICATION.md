@@ -10,6 +10,6 @@
 - Database RLS er aktiveret; ingen direkte klientadgang til profiltabellen.
 - Supabase-advisor: de bevidst eksponerede, kontrollerede SECURITY DEFINER-RPCer giver advarsler; ingen andre fund ud over RLS uden direkte adgangspolitikker (tilsigtet).
 
-Afventer: oprettelse/publicering af separat GitHub-repository samt administratorens første kontooprettelse med e-mailbekræftelse. Fuld login- og brugeradministrationstest i browser afventer denne konto. Radiostreams er ikke afspillet under kontrollen.
+GitHub-repository, udgivelse v1.0 og GitHub Pages er publiceret. Den publicerede login-side er kontrolleret. Administratorens første kontooprettelse med e-mailbekræftelse afventer ejeren. Fuld login- og brugeradministrationstest i browser afventer denne konto. Radiostreams er ikke afspillet under kontrollen.
 
 GitHub-udgaven har endnu ingen sangmetadata eller landeopdeling i besøgstælleren. Den oprindelige webapp og Mac-app er uændrede.
