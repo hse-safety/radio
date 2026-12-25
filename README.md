@@ -21,9 +21,9 @@ Radioens Supabase-projekt og GitHub-repository kan lukkes eller slettes uden at 
 
 ## Administrator og brugere
 
-Administrator: torben@meirum.eu. Ved første opsætning indtastes denne e-mail og en ny adgangskode på mindst 12 tegn på login-siden. Vælg Første opsætning af administrator og bekræft e-mailen. Log derefter ind igen. Rollen tildeles først efter bekræftet e-mail. Der kopieres ingen adgangskoder fra Safety Walk.
+Administrator: torben@meirum.eu. Ved første opsætning indtastes denne e-mail og en ny adgangskode på mindst 6 tegn på login-siden. Vælg Første opsætning af administrator og bekræft e-mailen. Log derefter ind igen. Rollen tildeles først efter bekræftet e-mail. Der kopieres ingen adgangskoder fra Safety Walk.
 
-Administrator kan oprette brugere, aktivere/deaktivere, ændre roller, nulstille adgangskoder, logge brugere ud og slette brugere. Ejerens konto er beskyttet i backend.
+Administrator kan oprette brugere med e-mail og adgangskode på mindst 6 tegn, aktivere/deaktivere, ændre roller, nulstille adgangskoder, logge brugere ud og slette brugere. Der kræves ingen bestemte tegnklasser eller gentagelse af adgangskoden. Supabase Auth håndhæver mindst 6 tegn; kortere adgangskoder afvises også af backend. Ejerens konto er beskyttet i backend.
 
 Serveren tillader kun den senest oprettede login-session. Den tidligere enhed mister adgang til backend straks, og den åbne afspiller stopper ved næste kontrol (højst ca. 10 sekunder i en aktiv browser; baggrundstimer afhænger af browseren). Ved mistet netværk låses appen. Direkte offentlige radiostreams er ikke beskyttet af appens login.
 

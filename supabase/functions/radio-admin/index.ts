@@ -19,10 +19,10 @@ Deno.serve(async req=>{
    if(error)throw error;return reply({users:data});
   }
   if(b.action==='create'){
-   const email=String(b.email||'').trim().toLowerCase(),name=String(b.display_name||'').trim(),password=String(b.password||'');
-   if(!name||!email.includes('@')||password.length<12)return reply({error:'Name, email and a password of at least 12 characters required'},400);
+   const email=String(b.email||'').trim().toLowerCase(),password=String(b.password||'');
+   if(!email.includes('@')||[...password].length<6)return reply({error:'A valid email and a password of at least 6 characters are required'},400);
    const {data,error}=await service.auth.admin.createUser({email,password,email_confirm:true});if(error)throw error;
-   const {error:pe}=await service.from('radio_profiles').insert({id:data.user.id,email,display_name:name});
+   const {error:pe}=await service.from('radio_profiles').insert({id:data.user.id,email});
    if(pe){await service.auth.admin.deleteUser(data.user.id);throw pe;}return reply({message:'User created'});
   }
   const {data:target,error:targetError}=await service.from('radio_profiles').select('id,email').eq('id',b.user_id).single();
@@ -36,7 +36,7 @@ Deno.serve(async req=>{
    if(!['user','admin'].includes(b.role))return reply({error:'Invalid role'},400);
    const {error}=await service.from('radio_profiles').update({role:b.role,active_session:null,invalidated_at:new Date().toISOString()}).eq('id',target.id);if(error)throw error;
   }else if(b.action==='reset_password'){
-   if(String(b.password||'').length<12)return reply({error:'Use at least 12 characters'},400);
+   if([...String(b.password||'')].length<6)return reply({error:'Use a password of at least 6 characters'},400);
    const {error}=await service.auth.admin.updateUserById(target.id,{password:b.password});if(error)throw error;
    const {error:pe}=await service.from('radio_profiles').update({active_session:null,invalidated_at:new Date().toISOString()}).eq('id',target.id);if(pe)throw pe;
   }else if(b.action==='revoke'){
