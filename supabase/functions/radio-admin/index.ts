@@ -1,6 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.8';
 const url=Deno.env.get('SUPABASE_URL')!;
 const service=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
+const publicAuth=createClient(url,Deno.env.get('SUPABASE_ANON_KEY')!,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const emailRedirectTo='https://hse-safety.github.io/radio/';
 const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Content-Type':'application/json','Cache-Control':'no-store'};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
 Deno.serve(async req=>{
@@ -21,9 +23,17 @@ Deno.serve(async req=>{
   if(b.action==='create'){
    const email=String(b.email||'').trim().toLowerCase(),password=String(b.password||'');
    if(!email.includes('@')||[...password].length<6)return reply({error:'A valid email and a password of at least 6 characters are required'},400);
-   const {data,error}=await service.auth.admin.createUser({email,password,email_confirm:true});if(error)throw error;
+   const {data,error}=await service.auth.admin.createUser({email,password,email_confirm:false});if(error)throw error;
+   if(!data.user)return reply({error:'Supabase did not return the created user',code:'user_creation_failed'},502);
    const {error:pe}=await service.from('radio_profiles').insert({id:data.user.id,email});
-   if(pe){await service.auth.admin.deleteUser(data.user.id);throw pe;}return reply({message:'User created'});
+   if(pe){
+    const {error:cleanupError}=await service.auth.admin.deleteUser(data.user.id);
+    if(cleanupError)return reply({error:'User profile creation failed and the new Auth user could not be removed',code:'profile_cleanup_failed'},500);
+    throw pe;
+   }
+   const {error:mailError}=await publicAuth.auth.resend({type:'signup',email,options:{emailRedirectTo}});
+   if(mailError)return reply({error:mailError.message,code:mailError.code,account_created:true},mailError.status||502);
+   return reply({message:'Confirmation email sent'});
   }
   const {data:target,error:targetError}=await service.from('radio_profiles').select('id,email').eq('id',b.user_id).single();
   if(targetError||!target)return reply({error:'User not found'},404);
@@ -45,5 +55,8 @@ Deno.serve(async req=>{
    const {error}=await service.auth.admin.deleteUser(target.id);if(error)throw error;
   }else return reply({error:'Unknown action'},400);
   return reply({message:'Saved'});
- }catch(error){return reply({error:error instanceof Error?error.message:'Request failed'},400);}
+ }catch(error){
+  const details=error instanceof Error?error as Error&{code?:string;status?:number}:null;
+  return reply({error:details?.message||'Request failed',code:details?.code},details?.status||400);
+ }
 });
